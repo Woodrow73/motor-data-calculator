@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#23272d">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Motor Calc">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAYAAAD0eNT6AAAWfmNhQlgAABZ+anVtYgAAAB5qdW1kYzJwYQARABCAAACqADibcQNjMnBhAAAAFlhqdW1iAAAAR2p1bWRjMm1hABEAEIAAAKoAOJtxA3VybjpjMnBhOjJiYmMwYmUwLWE0NGUtNDJiZS05MGM3LTMxYzk5YzQ0NTRlOAAAAAOTanVtYgAAAClqdW1kYzJhcwARABCAAACqADibcQNjMnBhLmFzc2VydGlvbnMAAAAAuGp1bWIAAABEanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5pbmdyZWRpZW50LnYzAAAAABhjMnNo2IHlKVPl7T0VcIfF6KAFigAAAGxjYm9yo2lkYzpmb3JtYXRpaW1hZ2UvcG5namluc3RhbmNlSUR4LHhtcDppaWQ6ZWU3MjBkODctZjFkOC00ZmE3LWE5NzAtN2E0NTYzZjY5MWMybHJlbGF0aW9uc2hpcGhwYXJlbnRPZgAAAeJqdW1iAAAAQWp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuYWN0aW9ucy52MgAAAAAYYzJzaH6xaP1/J7wR5e1KkABIkxQAAAGZY2JvcqJnYWN0aW9uc4KiZmFjdGlvbmtjMnBhLm9wZW5lZGpwYXJhbWV0ZXJzoWtpbmdyZWRpZW50c4GiY3VybHgtc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5pbmdyZWRpZW50LnYzZGhhc2hYIE+dk4avrzbYJlJP2XwDtmEb4uBzT4dAhQSOA71UeP6ypGZhY3Rpb254HWNvbS5hbnRocm9waWMuY2xhdWRlLnByb3ZpZGVkanBhcmFtZXRlcnOheB9jb20uYW50aHJvcGljLm9yaWdpbi1jb25maWRlbmNlZ3Vua25vd25rZGVzY3JpcHRpb254ZkNsYXVkZSBwcm92aWRlZCB0aGlzIGZpbGUgYXQgdGhlIHJlcXVlc3Qgb2YgYSB1c2VyIGFuZCBtYXkgaGF2ZSBjcmVhdGVkIG9yIG1vZGlmaWVkIHRoZSBmaWxlIGNvbnRlbnRzLm1zb2Z0d2FyZUFnZW50oWRuYW1lZkNsYXVkZXJhbGxBY3Rpb25zSW5jbHVkZWT1AAAAyGp1bWIAAABAanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5oYXNoLmRhdGEAAAAAGGMyc2gtXb5tEaamC+vebiDIv4mZAAAAgGNib3KlY2FsZ2ZzaGEyNTZjcGFkTQAAAAAAAAAAAAAAAABkaGFzaFggAq9h25UYl7ERlBzLhTs25mtkQwjRh3Mcah161Hk65fVkbmFtZW5qdW1iZiBtYW5pZmVzdGpleGNsdXNpb25zgaJlc3RhcnQYIWZsZW5ndGgZFooAAAI+anVtYgAAACdqdW1kYzJjbAARABCAAACqADibcQNjMnBhLmNsYWltLnYyAAAAAg9jYm9ypWNhbGdmc2hhMjU2aXNpZ25hdHVyZXhNc2VsZiNqdW1iZj0vYzJwYS91cm46YzJwYToyYmJjMGJlMC1hNDRlLTQyYmUtOTBjNy0zMWM5OWM0NDU0ZTgvYzJwYS5zaWduYXR1cmVqaW5zdGFuY2VJRHgseG1wOmlpZDowN2JhZGFkYy00MGEwLTQ3Y2ItOTQ1OS1mMmZmZmY4NTVkNmVyY3JlYXRlZF9hc3NlcnRpb25zg6JjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggT52Thq+vNtgmUk/ZfAO2YRvi4HNPh0CFBI4DvVR4/rKiY3VybHgqc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5hY3Rpb25zLnYyZGhhc2hYIAabgEyJ1X7gO4EXYvrFGKwvkB7O6TvaEkNxwSB9L+YaomN1cmx4KXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaGFzaC5kYXRhZGhhc2hYIMoUKRH2K/z4LdiTTHCXY4RAHDF3yV8SmITlHH0KRUU4dGNsYWltX2dlbmVyYXRvcl9pbmZvo2RuYW1lb0FudGhyb3BpYyBGaWxlc2d2ZXJzaW9uZTEuMC4wa3NwZWNWZXJzaW9uZTIuNC4wAAAQOGp1bWIAAAAoanVtZGMyY3MAEQAQgAAAqgA4m3EDYzJwYS5zaWduYXR1cmUAAAAQCGNib3LShFkCEqIBJhghWQIKMIICBjCCAY2gAwIBAgIUQOWgCu7COdC+uIP6BkIFPWdVEwAwCgYIKoZIzj0EAwMwSTEXMBUGA1UEChMOQW50aHJvcGljLCBQQkMxLjAsBgNVBAMTJUFudGhyb3BpYyBDb250ZW50IENyZWRlbnRpYWxzIFJvb3QgQ0EwHhcNMjYwODA3MTg0MzU2WhcNMjgwODA2MTk0MzU2WjBEMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEpMCcGA1UEAxMgQW50aHJvcGljIENsYXVkZSBDb250ZW50IFNpZ25pbmcwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAASYegpry1AYBRTVNL1CpTlbROnY3dey+UrsF9C3phYrATN3ZHf93Mo8RQN0KOUuOn19P4oWNFWe5n2/She9N7eTo1gwVjAOBgNVHQ8BAf8EBAMCB4AwFQYDVR0lBA4wDAYKKwYBBAGD6F4CATAMBgNVHRMBAf8EAjAAMB8GA1UdIwQYMBaAFM5R4gSBTmRbI/jjxM+aPpzB11zCMAoGCCqGSM49BAMDA2cAMGQCMDFzHRSeAXrSy1WOzkbhPZ6Km2wGTmZ/2gK18k8BQGXyqz88Rdrz6CTX9flAnYNVxgIwcF9c3fVhqmJKpi+UhasNUMko69cyX6STPfta3Q8EjyzDjzoyrol46FP6VFHhvUcJoWNwYWRZDZ4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD2WECxcBbjZuNfqQqS9DdBf1Q4ZVuveLfjPGtwpF6NlEs7KtNvqGxxaZX1v4QosKz4OVsLiyV3PIJEUTfbupk22GIgSfYgRgAADt5JREFUeJzt3T+IXOUawOF33aCF3UoEL+GCwWaxCCwYUlgEU0RQsEksFsQmhV0aGzsrbQRJZ5FO2CZpgoqkkESwCBEWLGQLJYpKFAQbsTD+yS1y59412d2Z2Z1zvj/v84AgyW7ON2c172++M3MmAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADGs1R6AaXcuHH9buk1AFCHEydOppuHKR6wYQ/AvHqPgm4fnKEPwKL0GANdPSBDH4Ch9RIDXTwIgx+AsbUeAk0v3uAHoLRWQ6DJRS9i8K+tHV/EUgDowObmzQP/Ga2FQFOLjdj/8DfwAZjVfoOgpQhoZqER8w9/Qx+Ag5o3BlqJgCYWOc/gN/QBGMo8MVB7CFS9uIjZh7/BD8BYZg2BmiPgodIL2IvhD0CNZp07Nb9brdoymeWkGfwAlDbLbkCNOwFV7gAY/gC0YpZ5VONOQHVFMu0kGfwA1GrabkBNOwFV7QAY/gC0bNqcqmknoJoAMPwB6EErEVBFABj+APSkhQioIgD2YvgD0KLa51fxANirgmo/eQCwl73mWOldgKIBYPgD0LtaI6BYAJQuHwCoQal5WPwSwE48+wegJzXOtSIBYOsfgGxquxRQ5Q4AADCs0QPAs38AsqppF6CaHQDDH4AMapl3owaAV/4DwO7GnJNV7ADUUkMAMIYa5l4VAQAAjGu0ALD9DwDTjTUvi+8A1LANAgBjKz3/igcAADC+UQLA9j8AzG6MuXlo6APspfT2B5DTv/7179JLGMzt29+VXgJzWFs7HpubN4sc2yUAAEhIAABAQkUvAQCU9tdff5VewoEtLy+XXgINGnwHYLcXMrj+DwC7z8OhXwjoEgAAJCQAACAhAQAACQkAAEhIAABAQgIAABISAACQkAAAgIQEAAAkJAAAICEBABARzz77bPzyyy8P/PPKK6/s+X2nTp3a8ftefvnlmY9x/z8//fRTfPXVV3Ht2rV4991347nnnouHHvLXNYvlvyiAyjz88MPx2GOPxbFjx+LVV1+Ny5cvx6effhrHjh0rvTQ6IgAAGvD000/Hhx9+GM8880zppdAJAQDQiEcffTTee++9eOSRR0ovhQ4IAIDCzp8/HysrK7GyshKPP/54rK2txVtvvRW///77A1/75JNPxvPPP19glfTmUOkFZHFx42rpJUAXzq2fLr2EQf3555/x7bffxjvvvBN37tyJN99884GvOXnyZFy5cmX8xdEVOwAAlfroo492/PUnnnhi5JXQIwEAUKmlpaXSS6BjAgCgUi+88MKOv/7jjz+OvBJ65DUAAHu4cOFCXLhwYbTjLS8vx5EjR+LMmTPx+uuv7/g1169fH2099EsAABQ2T2R888038fHHHw+8IjJwCQCgEb/99lu89tprcefOndJLoQMCAKABX375Zbz44ovx+eefl14KnXAJAGAP58+fj/fff3/X3z916lRcunRpocf8448/4tdff43vv/8+vvjii/jggw/i2rVr8ffffy/0OOQmAEbS+81LgP2bFhkwBJcAACAhAQAACQkAAEhIAABAQgIAABISAACQkAAAgITcBwAgIj777LNYWVmZ+/s++eSTmb9vv8eAIdgBAICEBAAAJCQAACAhAQAACQkAAEhIAABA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">
+<title>Motor Data Calculator</title>
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAYAAAD0eNT6AAAO3klEQVR4nO3dP4hc5RrA4XfdoIXdSgQv4YLBZrEILBhSWARTRFCwSSwWxCaFXRobOyttBElnkU7YJmmCiqSQRLAIERYsZAslikoUBBuxMP7JLXLn3jXZ3ZnZnXO+P+/zgCDJbs43ZzXvb74zcyYCAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMazVHoBpdy4cf1u6TUAUIcTJ06mm4cpHrBhD8C8eo+Cbh+coQ/AovQYA109IEMfgKH1EgNdPAiDH4CxtR4CTS/e4AegtFZDoMlFL2Lwr60dX8RSAOjA5ubNA/8ZrYVAU4uN2P/wN/ABmNV+g6ClCGhmoRHzD39DH4CDmjcGWomAJhY5z+A39AEYyjwxUHsIVL24iNmHv8EPwFhmDYGaI+Ch0gvYi+EPQI1mnTs1v1ut2jKZ5aQZ/ACUNstuQI07AVXuABj+ALRilnlU405AdUUy7SQZ/ADUatpuQE07AVXtABj+ALRs2pyqaSegmgAw/AHoQSsRUEUAGP4A9KSFCKgiAPZi+APQotrnV/EA2KuCaj95ALCXveZY6V2AogFg+APQu1ojoFgAlC4fAKhBqXlY/BLATjz7B6AnNc61IgFg6x+AbGq7FFDlDgAAMKzRA8CzfwCyqmkXoJodAMMfgAxqmXejBoBX/gPA7sack1XsANRSQwAwhhrmXhUBAACMa7QAsP0PANONNS+L7wDUsA0CAGMrPf+KBwAAML5RAsD2PwDMboy5eWjoA+yl9PYHkNO//vXv0ksYzO3b35VeAnNYWzsem5s3ixzbJQAASEgAAEBCRS8BAJT2119/lV7CgS0vL5deAg0afAdgtxcyuP4PALvPw6FfCOgSAAAkJAAAICEBAAAJCQAASEgAAEBCAgAAEhIAAJCQAACAhAQAACQkAAAgIQEAEBHPPvts/PLLLw/888orr+z5fadOndrx+15++eWZj3H/Pz/99FN89dVXce3atXj33Xfjueeei4ce8tc1i+W/KIDKPPzww/HYY4/FsWPH4tVXX43Lly/Hp59+GseOHSu9NDoiAAAa8PTTT8eHH34YzzzzTOml0AkBANCIRx99NN5777145JFHSi+FDggAgMLOnz8fKysrsbKyEo8//nisra3FW2+9Fb///vsDX/vkk0/G888/X2CV9OZQ6QVkcXHjauklQBfOrZ8uvYRB/fnnn/Htt9/GO++8E3fu3Ik333zzga85efJkXLlyZfzF0RU7AACV+uijj3b89SeeeGLkldAjAQBQqaWlpdJLoGMCAKBSL7zwwo6//uOPP468EnrkNQAAe7hw4UJcuHBhtOMtLy/HkSNH4syZM/H666/v+DXXr18fbT30SwAAFDZPZHzzzTfx8ccfD7wiMnAJAKARv/32W7z22mtx586d0kuhAwIAoAFffvllvPjii/H555+XXgqdcAkAYA/nz5+P999/f9ffP3XqVFy6dGmhx/zjjz/i119/je+//z6++OKL+OCDD+LatWvx999/L/Q45CYARtL7zUuA/ZsWGTAElwAAICEBAAAJCQAASEgAAEBCAgAAEhIAAJCQAACAhNwHACAiPvvss1hZWZn7+z755JOZv2+/x4Ah2AEAgIQEAAAkJAAAICEBAAAJCQAASEgAAEBCAgAAEhIAAJCQAACAhAQAACQkAAAgIQEAAAn5MKCRHD27UXoJ0IVbl9ZLLwG6IACA1JaXl//37z///HPBlczn8OHDpZdA41wCAICEBAAAJCQAACAhAQAACQkAAEhIAABAQgIAABJyH4CRuHkJADWxAwAACQkAAEhIAABAQgIAABISAACQkAAAgIQEAAAkJAAAICEBAAAJCQAASMitgAHmsLq6Ovgxtra2Bj8G2AEAgIQEAAAkJAAAICEBAAAJCQAASGjmdwEceeni3b1+/4cr55YOvhwAYJpFzOSFvQ1wp8WIAgA4mGnDfr8GvQ/AkZcu3j3z9tcREXH5jaeGPBQAdGMyO4ca/hEj3gho8mAixAAA3G/7nBxDkTsB3nuQX8etS+slDl/ExY2rpZcAXTi3frr0EmChjp7dKHLcorcCnjzoTCEAABHlBv9EFZ8FIAQAyKL04J+oIgAmhABQOx/Uw37VMvgnqrwRUG0nCQAOosa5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">
+<style>
+  :root { --blue:#1c4f9c; --ink:#1b1b1b; --card:#fbfbf7; --ins:#ffffff; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; height:100%; background:#3a4048; overflow:hidden;
+    font-family: "Arial Narrow","Roboto Condensed","Helvetica Neue Condensed","Liberation Sans Narrow",Arial,sans-serif;
+    font-stretch: condensed; color: var(--ink); user-select:none; -webkit-user-select:none; }
+  #bar { position:fixed; left:0; right:0; top:0; height:52px; display:flex; align-items:center; gap:14px;
+    padding:0 16px; background:#23272d; color:#e8eaed; font-family: Segoe UI, Arial, sans-serif; font-size:13px; z-index:10; }
+  #bar button, #bar select { font:inherit; background:#3b424c; color:#fff; border:1px solid #59626e; border-radius:6px; padding:6px 10px; cursor:pointer; }
+  #bar button:hover, #bar select:hover { background:#4a5260; }
+  #bar label { display:flex; align-items:center; gap:6px; color:#b9c0c8; }
+  #readout { margin-left:auto; color:#cfe0ff; white-space:nowrap; }
+  #viewport { position:fixed; left:0; right:0; top:52px; bottom:0; perspective:2600px; }
+  #stage { position:absolute; left:0; top:0; width:1800px; height:740px; transform-origin:0 0; }
+  #flipper { position:absolute; left:300px; top:20px; width:1200px; height:700px; transform-style:preserve-3d;
+    transition: transform .7s cubic-bezier(.4,.1,.2,1); }
+  #flipper.flipped { transform: rotateY(180deg); }
+  .view { position:absolute; left:0; top:0; width:1200px; height:700px; backface-visibility:hidden; -webkit-backface-visibility:hidden; }
+  .view.back { transform: rotateY(180deg); }
+  .insert { position:absolute; top:0; height:700px; cursor:grab; touch-action:none; }
+  .insert.anim { transition: left .28s ease-out; }
+  .ins-body { position:absolute; left:3px; right:3px; top:14px; bottom:14px; background:var(--ins);
+    border:1px solid #c9c9c0; border-radius:4px; box-shadow: 0 6px 18px rgba(0,0,0,.35); }
+  .ins-end { position:absolute; top:14px; bottom:14px; width:36px; background:linear-gradient(90deg,#173f86,#2456ad,#173f86); }
+  .band-black { position:absolute; background:#111; }
+  .face { position:absolute; left:0; top:0; width:1200px; height:700px; background:var(--card);
+    box-shadow: 0 0 0 1px #d6d6cf inset; }
+  .shadow { position:absolute; left:0; top:0; width:1200px; height:700px; border-radius:22px; pointer-events:none;
+    box-shadow: 0 18px 50px rgba(0,0,0,.45); }
+  .t { position:absolute; white-space:nowrap; line-height:1; }
+  .t.l, .t.r, .t.c { display:flex; align-items:center; }
+  .t.c { justify-content:center; } .t.r { justify-content:flex-end; } .t.l { justify-content:flex-start; }
+  .fit { display:inline-block; flex:none; transform-origin: center center; }
+  .t.l .fit[data-wrap], .t.r .fit[data-wrap] { flex:1 1 auto; }
+  .r .fit { transform-origin: right center; } .l .fit { transform-origin: left center; }
+  .cell { position:absolute; text-align:center; font-weight:700; font-size:13px; line-height:16px; white-space:nowrap; }
+  .hole { position:absolute; pointer-events:none; border:1.5px solid #222; box-shadow: inset 0 2px 4px rgba(0,0,0,.35); border-radius:2px; }
+  .rule { position:absolute; height:1.5px; background:var(--blue); }
+  .lbl { font-size:12.5px; } .lbl.b { font-weight:700; } .grp { font-weight:700; font-size:14px; }
+  .blue { color:var(--blue); }
+  .tab { position:absolute; width:46px; height:92px; cursor:grab; touch-action:none;
+    background: radial-gradient(circle at 0 50%, #2a60bf 0, #1a4593 70%, #12336f 100%); }
+  .tab.left { left:0; top:304px; border-radius:0 46px 46px 0; }
+  .tab.right { right:0; top:304px; border-radius:46px 0 0 46px;
+    background: radial-gradient(circle at 100% 50%, #2a60bf 0, #1a4593 70%, #12336f 100%); }
+  .tab:hover { filter:brightness(1.15); }
+  .grommet { position:absolute; width:22px; height:22px; border-radius:50%;
+    background: radial-gradient(circle, #f2f2f2 0 28%, #8a8a8a 32%, #d9d9d9 48%, #7c7c7c 70%, #bdbdbd 100%); }
+  table.xf { position:absolute; border-collapse:collapse; font-size:11.5px; }
+  table.xf th { font-weight:700; padding:1px 4px; } table.xf td { padding:0 5px; text-align:right; line-height:13.4px; }
+  table.xf td:first-child { text-align:center; } table.xf td.sh { background:#e9eef6; }
+  table.xf tr.hd th { border-bottom:1.5px solid var(--blue); }
+  body.dragging, body.dragging * { cursor:grabbing !important; }
+  #rotate { display:none; position:fixed; inset:52px 0 0 0; z-index:20; background:rgba(35,39,45,.92); color:#fff;
+    font:16px Segoe UI, Arial, sans-serif; align-items:center; justify-content:center; text-align:center; padding:30px; }
+  @media (orientation: portrait) and (max-width: 820px) { #rotate { display:flex; } }
+  @media (max-width: 1000px), (max-height: 500px) {
+    #bar { height:44px; gap:8px; padding:0 8px; font-size:12px; overflow-x:auto; }
+    #bar button, #bar select { padding:4px 6px; }
+    #bar label { gap:3px; } #readout, #help { display:none; } #viewport { top:44px; } #rotate { top:44px; }
+  }
+  #help { position:fixed; right:14px; bottom:10px; color:#9aa3ad; font:12px Segoe UI, Arial, sans-serif; }
+</style>
+</head>
+<body>
+<div id="bar">
+  <button id="flipBtn" title="Flip the card (F)">⟲ Flip card</button>
+  <button id="homeBtn" title="Slide back to the resting position (H)">⇤ Rest position</button>
+  <label>3-phase HP <select id="selHp3"></select></label>
+  <label>Wire size <select id="selWire"></select></label>
+  <label>1-phase HP <select id="selHp1"></select></label>
+  <span id="readout"></span>
+</div>
+<div id="viewport"><div id="stage"><div id="flipper">
+  <div class="view front" id="front"></div>
+  <div class="view back" id="back"></div>
+</div></div></div>
+<div id="rotate"><div><div style="font-size:42px">⟳</div>Turn your phone sideways to use the calculator.<br><br><button onclick="this.closest('#rotate').style.display='none'" style="font:inherit;padding:8px 14px;border-radius:8px;border:0">Use it anyway</button></div></div>
+<div id="help">Drag the blue tab (or the slide itself) · ← → step one column · F flips · H rest position</div>
+
+<script>
+// Transcribed from the owner's Square D Motor Data Calculator, 8500SP9902 R04/17 (2017 NEC).
+// Every value is as printed on the card. "-" = printed dash, "N/A" = printed N/A.
+const DATA = {
+  threePhase: {
+    hp: ["200","150","125","100","75","60","50","40","30","25","20","15","10","7½","5","3","2","1½","1","¾","½"],
+    rows: ["fla","wire","cbAmps","cbCat","swCat","fuseAmps","starter","thermal"],
+    bands: [
+      { volts: "200", alt: "208", cols: [
+        ["552","2-500","800","MGL36800","–","–","SJG-2","–"],
+        ["414","2-300","600","MGL36600","H326","600","SHG-2","B4.15"],
+        ["359","2-4/0","600","MGL36600","H326","500","SHG-2","B3.30"],
+        ["285","500","400","LAL36400","H325","400","SHG-2","B2.65"],
+        ["221","300","300","LAL36300","H325","300","SGG-1","B5.50"],
+        ["177","4/0","250","JDL36250","H325","250","SGG-1","B4.15"],
+        ["150","3/0","200","JDL36200","H324N","200","SGG-1","B3.70"],
+        ["120","1/0","175","JDL36175","H324N","175","SFG-1","CC180"],
+        ["92","2","125","HDL36125","H324N","125","SFG-1","CC143"],
+        ["78.2","3","110","HDL36110","H323N","100","SEG-1","CC143"],
+        ["62.1","4","100","HDL36100","H323N","90","SEG-1","CC94.0"],
+        ["48.3","6","90","HDL36090","H322N","60","SEG-1","CC74.6"],
+        ["32.2","8","60","HDL36060","H322N","50","SDG-1","B56"],
+        ["25.3","10","50","HDL36050","H322N","40","SCG-3","B45"],
+        ["17.5","12","35","HDL36035","H321N","25","SCG-3","B28.0"],
+        ["11","14","20","HDL36020","H321N","17.5","SBG-2","B15.5"],
+        ["7.8","14","15","HDL36015","H321N","10","SBG-2","B11.5"],
+        ["6.9","14","15","HDL36015","H321N","10","SAG-12","B10.2"],
+        ["4.8","14","15","HDL36015","H321N","8","SAG-12","B6.90"],
+        ["3.7","14","15","HDL36015","H321N","6.25","SAG-12","B4.85"],
+        ["2.5","14","15","HDL36015","H321N","4","SAG-12","B3.30"]]},
+      { volts: "230", alt: "240", cols: [
+        ["480","2-350","800","MGL36800","H326","600","SHG-2","B4.85"],
+        ["360","2-4/0","600","MGL36600","H326","500","SHG-2","B3.30"],
+        ["312","2-3/0","450","MGL36450","H325","400","SHG-2","B3.0"],
+        ["248","350","350","LAL36350","H325","350","SGG-1","B6.25"],
+        ["192","250","250","JDL36250","H325","300","SGG-1","B4.15"],
+        ["154","3/0","225","JDL36225","H324N","200","SGG-1","B3.70"],
+        ["130","2/0","200","JDL36200","H324N","200","SFG-1","CC208."],
+        ["104","1","150","HDL36150","H324N","150","SFG-1","CC167."],
+        ["80","3","110","HDL36110","H323N","100","SEG-1","CC156."],
+        ["68","4","100","HDL36100","H323N","100","SEG-1","CC112."],
+        ["54","4","90","HDL36090","H323N","80","SEG-1","CC87.7"],
+        ["42","6","80","HDL36080","H322N","60","SDG-1","B79."],
+        ["28","10","60","HDL36060","H322N","40","SDG-1","B45."],
+        ["22","10","45","HDL36045","H321N","30","SCG-3","B36."],
+        ["15.2","14","30","HDL36030","H321N","25","SCG-3","B25."],
+        ["9.6","14","20","HDL36020","H321N","15","SBG-2","B14."],
+        ["6.8","14","15","HDL36015","H321N","10","SBG-2","B10.2"],
+        ["6","14","15","HDL36015","H321N","10","SAG-12","B9.10"],
+        ["4.2","14","15","HDL36015","H321N","8","SAG-12","B6.25"],
+        ["3.2","14","15","HDL36015","H321N","5.6","SAG-12","B4.15"],
+        ["2.2","14","15","HDL36015","H321N","4","SAG-12","B3.30"]]},
+      { volts: "460", alt: "480", cols: [
+        ["240","350","350","LAL36350","H365","350","SGG-1","B6.25"],
+        ["180","4/0","250","JDL36250","H365","250","SGG-1","B4.15"],
+        ["156","3/0","225","JDL36225","H364","200","SGG-1","B3.70"],
+        ["124","2/0","200","JDL36200","H364","175","SFG-1","CC196."],
+        ["96","1","125","HDL36125","H364","150","SFG-1","CC156."],
+        ["77","3","110","HDL36110","H363","100","SFG-1","CC112."],
+        ["65","4","100","HDL36100","H363","100","SEG-1","CC103."],
+        ["52","6","90","HDL36090","H363","80","SEG-1","CC81.5"],
+        ["40","8","80","HDL36080","H362","60","SEG-1","CC59.4"],
+        ["34","8","70","HDL36070","H362","50","SDG-1","B62."],
+        ["27","10","60","HDL36060","H362","40","SDG-1","B45."],
+        ["21","10","40","HDL36040","H361","30","SDG-1","B32."],
+        ["14","14","25","HDL36025","H361","20","SCG-3","B25."],
+        ["11","14","20","HDL36020","H361","20","SCG-3","B17.5"],
+        ["7.6","14","15","HDL36015","H361","15","SBG-2","B11.5"],
+        ["4.8","14","15","HDL36015","H361","8","SBG-2","B6.90"],
+        ["3.4","14","15","HDL36015","H361","6.25","SAG-12","B4.85"],
+        ["3.0","14","15","HDL36015","H361","5.6","SAG-12","B4.15"],
+        ["2.1","14","15","HDL36015","H361","4","SAG-12","B3.00"],
+        ["1.6","14","15","HDL36015","H361","3.2","SAG-12","B2.40"],
+        ["1.1","14","15","HDL36015","H361","2","SAG-12","B1.45"]]},
+      { volts: "575", alt: "600", cols: [
+        ["192","250","250","JDL36250","H365","300","SGG-1","B4.15"],
+        ["144","3/0","200","JDL36200","H364","200","SGG-1","B3.70"],
+        ["125","2/0","200","JDL36200","H364","175","SGG-1","B3.00"],
+        ["99","1","150","HDL36150","H364","150","SFG-1","CC156."],
+        ["77","3","110","HDL36110","H363","100","SFG-1","CC112."],
+        ["62","4","100","HDL36100","H363","90","SFG-1","CC87.7"],
+        ["52","6","90","HDL36090","H363","80","SEG-1","CC81.5"],
+        ["41","6","80","HDL36080","H362","60","SEG-1","CC64.3"],
+        ["32","8","60","HDL36060","H362","50","SEG-1","CC46.6"],
+        ["27","10","60","HDL36060","H362","40","SDG-1","B45."],
+        ["22","10","45","HDL36045","H361","30","SDG-1","B36."],
+        ["17","12","35","HDL36035","H361","25","SDG-1","B25."],
+        ["11","14","20","HDL36020","H361","20","SCG-3","B17.5"],
+        ["9.0","14","15","HDL36015","H361","15","SCG-3","B12.8"],
+        ["6.1","14","15","HDL36015","H361","10","SBG-2","B9.10"],
+        ["3.9","14","15","HDL36015","H361","6.25","SBG-2","B4.85"],
+        ["2.7","14","15","HDL36015","H361","5","SAG-12","B3.70"],
+        ["2.4","14","15","HDL36015","H361","4","SAG-12","B3.30"],
+        ["1.7","14","15","HDL36015","H361","3.2","SAG-12","B2.40"],
+        ["1.3","14","15","HDL36015","H361","2.5","SAG-12","B1.88"],
+        ["0.9","14","15","HDL36015","H361","1.8","SAG-12","B1.30"]]}
+    ]
+  },
+  wire: {
+    sizes: ["14","12","10","8","6","4","3","2","1","1/0","2/0","3/0","4/0","250","300","350","400","500","600","700","750","800","900","1000"],
+    rows: {
+      cuAmp:   ["20","25","35","50","65","85","100","115","130","150","175","200","230","255","285","310","335","380","420","460","475","490","520","545"],
+      cuThw3:  ["½","½","½","¾","¾","1","1","1¼","1¼","1½","1½","2","2","2","2½","2½","2½","2½","3","3","3","3","3½","3½"],
+      cuThw4:  ["½","½","¾","¾","1","1¼","1¼","1¼","1½","2","2","2","2½","2½","2½","2½","3","3","3½","3½","3½","4","4","4"],
+      cuThhn3: ["½","½","½","½★","¾","1","1","1","1¼","1¼","1½","1½","2","2","2","2½","2½","2½","3","3","3","3","3","3½"],
+      cuThhn4: ["½","½","½","¾","¾+","1","1¼","1¼","1¼","1½","2","2","2","2½","2½","2½","2½","3","3","3½","3½","3½","4","4"],
+      alAmp:   ["N/A","N/A","N/A","40","50","65","75","90","100","120","135","155","180","205","230","250","270","310","340","375","385","N/A","N/A","445"],
+      alThw3:  ["N/A","N/A","N/A","¾","¾","1","N/A","1","1¼","1¼","1½","1½","2","2","2","2½","2½","2½","3","3","3","N/A","N/A","3½"],
+      alThw4:  ["N/A","N/A","N/A","¾","1","1","N/A","1¼","1½","1½","2","2","2","2½","2½","2½","2½","3","3","3½","3½","N/A","N/A","4"],
+      alThhn3: ["N/A","N/A","N/A","½","¾","¾","N/A","1","1¼","1¼","1¼","1½","1½","2","2","2","2½","2½","2½","3","3","N/A","N/A","3"],
+      alThhn4: ["N/A","N/A","N/A","¾","¾","1","N/A","1¼","1¼","1½","1½","2","2","2","2½","2½","2½","2½","3","3","3","N/A","N/A","4"],
+      vd1_95:  ["0.58","0.37","0.23","0.15","0.095","0.061","0.048","0.040","0.032","0.027","0.022","0.017","0.015","0.013","0.012","0.010","0.0094","0.0082","0.0074","0.0068","0.0066","—","—","—"],
+      vd1_80:  ["0.50","0.31","0.20","0.13","0.084","0.055","0.045","0.037","0.030","0.027","0.022","0.018","0.016","0.014","0.013","0.012","0.0110","0.0098","0.0092","0.0085","0.0084","—","—","—"],
+      vd3_95:  ["0.50","0.32","0.20","0.13","0.082","0.053","0.042","0.035","0.028","0.023","0.019","0.015","0.013","0.011","0.010","0.0088","0.0081","0.0071","0.0064","0.0059","0.0057","—","—","—"],
+      vd3_80:  ["0.43","0.27","0.17","0.11","0.073","0.048","0.039","0.032","0.026","0.023","0.019","0.016","0.014","0.012","0.011","0.010","0.0095","0.0085","0.0080","0.0074","0.0073","—","—","—"]
+    }
+  },
+  singlePhase: {
+    hp: ["10","7½","5","3","2","1½","1","¾","½","⅓","¼","⅙"],
+    rows: ["fla","wire","cbAmps","cbCat","swCat","fuseAmps","fracType","fracThermal","intType","intThermal","magType","magThermal"],
+    v115: [
+      ["–","–","–","–","–","–","–","–","–","–","–","–"],
+      ["80","3","110","HDL26110","H223N","100","–","–","–","–","SEG-6","CC87.7"],
+      ["56","4","90","HDL26090","H223N","80","–","–","–","–","SEG-6","CC64.3"],
+      ["34","8","70","HDL26070","H222N","50","–","–","MCG-2","B40.0","SCG-2","B40.0"],
+      ["24","10","50","HDL26050","H221N","30","–","–","MCG-1","B32.0","SCG-1","B36.0"],
+      ["20","12","40","HDL26040","H221N","30","–","–","MCG-1","B25.0","SCG-1","B28.0"],
+      ["16","14","30","HDL26030","H221N","25","FG-2","A17.9","MBG-1","B17.5","SBG-1","B19.5"],
+      ["13.8","14","25","HDL26025","H221N","20","FG-2","A14.8","MBG-1","B14.0","SBG-1","B15.5"],
+      ["9.8","14","20","HDL26020","H221N","15","FG-2","A9.85","MBG-1","B10.2","SBG-1","B11.5"],
+      ["7.2","14","15","HDL26015","H221N","10","FG-2","A7.65","MBG-1","B7.70","SAG-11","B8.20"],
+      ["5.8","14","15","HDL26015","H221N","9","FG-2","A6.20","MBG-1","B6.25","SAG-11","B6.25"],
+      ["4.4","14","15","HDL26015","H221N","6.25","FG-2","A4.32","MBG-1","B4.15","SAG-11","B4.85"]],
+    v230: [
+      ["50","6","90","HDL26090","H222N","60","–","–","–","–","SEG-6","CC50.1"],
+      ["40","8","80","HDL26080","H222N","60","–","–","–","–","SDG-6","B40.0"],
+      ["28","10","60","HDL26060","H222N","40","–","–","MCG-2","B32.0","SCG-2","B28.0"],
+      ["17","12","35","HDL26035","H221N","25","–","–","MCG-1","B22.0","SCG-1","B22.0"],
+      ["12","14","25","HDL26025","H221N","20","–","–","MBG-1","B15.50","SBG-1","B17.5"],
+      ["10","14","20","HDL26020","H221N","15","–","–","MBG-1","B12.80","SBG-1","B14.0"],
+      ["8","14","15","HDL26015","H221N","12","FG-2","A8.38","MBG-1","B8.20","SAG-11","B9.10"],
+      ["6.9","14","15","HDL26015","H221N","10","FG-2","A6.99","MBG-1","B6.90","SAG-11","B7.70"],
+      ["4.9","14","15","HDL26015","H221N","7","FG-2","A5.30","MBG-1","B4.85","SAG-11","B5.50"],
+      ["3.6","14","15","HDL26015","H221N","5.6","FG-2","A2.81","MBG-1","B3.70","SAG-11","B4.15"],
+      ["2.9","14","15","HDL26015","H221N","4.5","FG-2","A2.57","MBG-1","B3.00","SAG-11","B3.30"],
+      ["2.2","14","15","HDL26015","H221N","3.2","FG-2","A1.86","MBG-1","B2.10","SAG-11","B2.40"]]
+  },
+  transformer: {
+    single: { volts: ["120V","240V","480V"], rows: [
+      ["1","8.33","4.16","2.08"],["1.5","12.5","6.24","3.12"],["2","16.66","8.33","4.16"],["3","25","12.5","6.1"],
+      ["5","41","21","10.4"],["7.5","62","31","15.6"],["10","83","42","21"],["15","124","62","31"],
+      ["25","208","104","52"],["37.5","312","156","78"],["50","416","208","104"],["75","624","312","156"],
+      ["100","830","415","207"],["167","1390","695","348"],["200","1660","833","416"]]},
+    three: { volts: ["208V","240V","480V","600V"], rows: [
+      ["3","8.3","7.2","3.6","2.9"],["6","16.6","14.4","7.2","5.8"],["9","25.0","21.6","10.8","8.7"],["15","41.6","36","18","14.4"],
+      ["30","83.0","72","36","28.8"],["45","125","108","54","43"],["75","208","180","90","72"],["112.5","312","270","135","108"],
+      ["150","415","360","180","144"],["200","554","480","240","192"],["225","625","540","270","216"],["300","830","720","360","288"],
+      ["400","1110","960","480","384"],["500","1380","1200","600","480"],["750","2080","1800","900","720"]]}
+  }
+};
+
+</script>
+<script>
+(() => {
+// ---------- geometry (card units, px) ----------
+const W = 1200, H = 700;
+// o = insert left edge in front coords. o = 0 is the flush resting position:
+// front window shows 1/2 HP, back shows 3/0 wire and 1 HP single phase (as on the real card).
+const BASE = 0, LINS = W;
+const XF = 1010;                    // front window centre
+const XW = 580;                     // back wire window centre (back coords)
+const P3 = 44, A3 = XF - 22 - P3 * 20;   // three-phase pitch / first column (insert-local, front side)
+const PB = 40, AB = XW - 20 - PB * 11;   // back-side pitch / first column (insert-local, back side)
+const oForJ = j => P3 * (20 - j);   // 3-phase column j (0 = 200 HP) in front window
+const oForI = i => PB * (i - 11);   // back column i in wire window (i = wire index, 11 = 3/0)
+const O_MIN = oForI(-1), O_MAX = oForJ(0);
+const FRONT_Y0 = 98, BAND_H = 136, ROW3 = 16;
+const WIRE_Y0 = 104, ROWW = 15, SP_Y0 = 410, ROWS = 15;
+
+let o = 0;            // flush resting position
+let flipped = false;
+
+const $ = s => document.querySelector(s);
+const el = (parent, cls, css, html) => { const d = document.createElement('div'); if (cls) d.className = cls;
+  if (css) Object.assign(d.style, css); if (html != null) d.innerHTML = html; parent.appendChild(d); return d; };
+const px = v => v + 'px';
+// text box with automatic horizontal squeeze so it never overflows its box
+const fits = [];
+function T(parent, x, y, w, h, text, cls = '', align = 'l', extra = {}) {
+  const box = el(parent, 't ' + align + ' ' + cls, Object.assign({ left: px(x), top: px(y), width: px(w), height: px(h),
+    lineHeight: px(h), textAlign: align === 'r' ? 'right' : align === 'c' ? 'center' : 'left' }, extra));
+  const s = document.createElement('span'); s.className = 'fit'; s.innerHTML = text; box.appendChild(s);
+  if (extra.whiteSpace === 'normal') { s.dataset.wrap = 1; return box; }
+  fits.push([s, w]); return box;
+}
+function applyFits() { for (const [s, w0] of fits) { s.style.transform = ''; const sw = s.scrollWidth;
+  const w = s.parentNode.classList.contains('cell') ? w0 - 4 : w0;
+  if (sw > w) s.style.transform = `scaleX(${(w / sw).toFixed(3)})`; } }
+const rule = (p, x, y, w) => el(p, 'rule', { left: px(x), top: px(y), width: px(w) });
+const hole = (p, r) => el(p, 'hole', { left: px(r[0] - 1.5), top: px(r[1] - 1.5), width: px(r[2] + 3), height: px(r[3] + 3) });
+
+// card outline with thumb notches, minus window holes (evenodd)
+function clipPath(holes) {
+  const r = 22, R = 46, m = H / 2;
+  let d = `M${r},0 H${W - r} A${r},${r} 0 0 1 ${W},${r} V${m - R} A${R},${R} 0 0 0 ${W},${m + R} V${H - r} A${r},${r} 0 0 1 ${W - r},${H}`
+        + ` H${r} A${r},${r} 0 0 1 0,${H - r} V${m + R} A${R},${R} 0 0 0 0,${m - R} V${r} A${r},${r} 0 0 1 ${r},0 Z`;
+  for (const [x, y, w, h] of holes) d += ` M${x},${y} h${w} v${h} h${-w} Z`;
+  return `path(evenodd, '${d}')`;
+}
+function grommets(face, pts) { for (const [x, y] of pts) el(face, 'grommet', { left: px(x - 11), top: px(y - 11) }); }
+
+// ================= FRONT =================
+const front = $('#front');
+const insF = el(front, 'insert', { left: px(BASE + o), width: px(LINS) });
+el(insF, 'ins-body'); el(insF, 'ins-end', { left: '3px' }); el(insF, 'ins-end', { right: '3px' });
+const tp = DATA.threePhase;
+el(insF, 'band-black', { left: px(A3 - 6), width: px(P3 * 21 + 12), top: '62px', height: '32px' });
+tp.hp.forEach((h, j) => T(insF, A3 + P3 * j, 62, P3, 32, h, '', 'c', { color: '#fff', fontWeight: 700, fontSize: '20px' }));
+tp.bands.forEach((b, bi) => {
+  const y0 = FRONT_Y0 + bi * BAND_H;
+  b.cols.forEach((col, j) => col.forEach((v, r) => {
+    const c = T(insF, A3 + P3 * j + 1, y0 + r * ROW3, P3 - 2, ROW3, v, 'cell', 'c');
+    if (r === 3) c.style.fontSize = '11px';
+  }));
+  if (bi < 3) el(insF, 'rule', { left: px(A3 - 6), width: px(P3 * 21 + 12), top: px(y0 + 8 * ROW3 + 3) });
+});
+
+const faceF = el(front, 'face');
+const holesF = [[XF - 22, 62, 44, 574]];
+faceF.style.clipPath = clipPath(holesF);
+grommets(faceF, [[34, 34], [W - 34, 34], [34, H - 34], [W - 34, H - 34]]);
+// left panel: title + transformer table
+T(faceF, 60, 40, 340, 40, 'MOTOR DATA', 'blue', 'l', { fontWeight: 800, fontSize: '40px' });
+T(faceF, 60, 82, 340, 40, 'CALCULATOR', 'blue', 'l', { fontWeight: 800, fontSize: '40px' });
+rule(faceF, 60, 132, 320);
+T(faceF, 60, 142, 330, 18, 'Motor, starter, wire and conduit data', '', 'l', { fontSize: '16px' });
+T(faceF, 60, 164, 330, 18, 'BASED ON THE 2017 NEC', '', 'l', { fontSize: '16px', fontWeight: 700 });
+T(faceF, 60, 190, 330, 14, 'Data transcribed from Square D form 8500SP9902 R04/17', '', 'l', { fontSize: '12px', color: '#555' });
+T(faceF, 40, 262, 360, 22, 'DRY TYPE TRANSFORMER DATA', '', 'c', { fontWeight: 800, fontSize: '19px' });
+function xfTable(x, title, spec, colW) {
+  const t = document.createElement('table'); t.className = 'xf'; Object.assign(t.style, { left: px(x), top: '290px' });
+  let h = `<tr><th colspan="${spec.volts.length + 1}" style="font-size:13px">${title}</th></tr>`
+        + `<tr class="hd"><th>KVA<br>Rating</th>${spec.volts.map(v => `<th>${v}</th>`).join('')}</tr>`;
+  for (const row of spec.rows) h += '<tr>' + row.map((v, i) => `<td class="${i ? 'sh' : ''}" style="width:${colW}px">${v}</td>`).join('') + '</tr>';
+  t.innerHTML = h; faceF.appendChild(t);
+}
+xfTable(44, 'SINGLE PHASE<br><span style="font-weight:400;font-size:11px">AMPERES</span>', DATA.transformer.single, 34);
+xfTable(214, 'THREE PHASE<br><span style="font-weight:400;font-size:11px">AMPERES</span>', DATA.transformer.three, 30);
+// right panel: three phase labels
+T(faceF, 420, 22, 420, 26, 'THREE PHASE MOTOR DATA', 'blue', 'l', { fontWeight: 800, fontSize: '25px' });
+T(faceF, 420, 50, 300, 15, 'FOR 60 Hz 1800 RPM', '', 'l', { fontWeight: 700, fontSize: '14px' });
+T(faceF, 420, 66, 300, 15, 'STANDARD SQUIRREL CAGE MOTORS', '', 'l', { fontWeight: 700, fontSize: '14px' });
+T(faceF, XF - 150, 30, 240, 28, 'MOTOR H.P.', 'blue', 'c', { fontWeight: 800, fontSize: '24px' });
+const rowLbl3 = [
+  ['', 'FULL LOAD CURRENT (NEC)—AMPS.', true],
+  ['', 'MINIMUM COPPER WIRE SIZE—(75°C) THW, THHN-THWN, XHHW—SIZE', true],
+  ['CIRCUIT', 'THERMAL-MAGNETIC BREAKER TRIP RATING—AMPS.'],
+  ['BREAKER', 'INDUSTRIAL BREAKER—CAT. NO. <small>(breaker only)</small>'],
+  ['FUSIBLE', 'HEAVY DUTY SWITCH—NEMA 1 ENCL.—CAT. NO.'],
+  ['SWITCH', 'WITH DUAL ELEMENT TIME DELAY FUSE—AMPS.'],
+  ['MAGNETIC', 'NEMA 1 ENCL.—CLASS 8536 TYPE'],
+  ['STARTER', 'WITH THREE MELTING ALLOY THERMAL UNITS—NO.']];
+tp.bands.forEach((b, bi) => {
+  const y0 = FRONT_Y0 + bi * BAND_H;
+  rowLbl3.forEach(([g, l, bold], r) => {
+    const y = y0 + r * ROW3;
+    if (g) T(faceF, 420, y, 90, ROW3, g, 'grp', 'l');
+    T(faceF, g ? 500 : 420, y, XF - 30 - (g ? 500 : 420), ROW3, l, 'lbl' + (bold ? ' b' : ''), 'r');
+  });
+  [1, 3, 5].forEach(r => rule(faceF, 420, y0 + (r + 1) * ROW3 - 1, XF - 22 - 420));
+  rule(faceF, 420, y0 + 8 * ROW3 + 3, W - 440);
+  T(faceF, XF + 38, y0 + 14, 30, 20, '▲', 'blue', 'l', { fontSize: '18px' });
+  T(faceF, XF + 38, y0 + 38, 140, 18, 'MOTOR SYSTEM', 'blue', 'l', { fontSize: '16px' });
+  T(faceF, XF + 38, y0 + 60, 104, 40, `${b.volts} (${b.alt})`, 'blue', 'l', { fontSize: '34px', fontWeight: 800 });
+  T(faceF, XF + 38, y0 + 102, 100, 18, 'VOLTS', 'blue', 'l', { fontSize: '17px' });
+});
+T(faceF, 420, 646, 740, 40,
+  '▲ See actual installed equipment and Section 110.14 (c) for termination requirements. Fuse sizes and circuit breaker trip amperes are approximate selections suitable for most installations. Thermal unit selections are not based on NEC currents (see NEC 430.6), but are selected from average full load currents. Thermal units can be more accurately selected using table furnished with starter and full load current marked on motor nameplate.',
+  '', 'l', { whiteSpace: 'normal', lineHeight: '12px', fontSize: '10.5px', height: 'auto' });
+holesF.forEach(h => hole(front, h));
+el(front, 'shadow').style.zIndex = -1;
+const tabFL = el(front, 'tab left'), tabFR = el(front, 'tab right');
+
+// ================= BACK =================
+const back = $('#back');
+const insB = el(back, 'insert', { left: px(W - (BASE + o + LINS)), width: px(LINS) });
+el(insB, 'ins-body'); el(insB, 'ins-end', { left: '3px' }); el(insB, 'ins-end', { right: '3px' });
+const wd = DATA.wire, sp = DATA.singlePhase;
+const wireRows = ['cuAmp','cuThw3','cuThw4','cuThhn3','cuThhn4','alAmp','alThw3','alThw4','alThhn3','alThhn4','vd1_95','vd1_80','vd3_95','vd3_80'];
+el(insB, 'band-black', { left: px(AB - 6), width: px(PB * 24 + 12), top: '70px', height: '30px' });
+wd.sizes.forEach((s, i) => T(insB, AB + PB * i, 70, PB, 30, s, '', 'c', { color: '#fff', fontWeight: 700, fontSize: '19px' }));
+wireRows.forEach((k, r) => wd.rows[k].forEach((v, i) => {
+  const c = T(insB, AB + PB * i + 1, WIRE_Y0 + r * ROWW, PB - 2, ROWW, v, 'cell', 'c');
+  c.style.lineHeight = px(ROWW); if (r >= 10) c.style.fontSize = '11.5px';
+}));
+el(insB, 'band-black', { left: px(AB - 6), width: px(PB * 26 + 12), top: '340px', height: '32px' });
+sp.hp.forEach((h, k) => T(insB, AB + PB * (2 * k + 1.5), 340, PB, 32, h, '', 'c', { color: '#fff', fontWeight: 700, fontSize: '21px' }));
+const spCol = (vals, idx) => vals.forEach((v, r) => {
+  const c = T(insB, AB + PB * idx + 1, SP_Y0 + r * ROWS, PB - 2, ROWS, v, 'cell', 'c');
+  c.style.lineHeight = px(ROWS); if (r === 3) c.style.fontSize = '11px';
+});
+sp.v115.forEach((col, k) => spCol(col, 2 * k));
+sp.v230.forEach((col, k) => spCol(col, 2 * k + 3));
+
+const faceB = el(back, 'face');
+const holesB = [[XW - 20, 70, 40, 248], [XW + 80, 340, 40, 32], [XW + 20, 408, 40, 184], [XW + 140, 408, 40, 184]];
+faceB.style.clipPath = clipPath(holesB);
+grommets(faceB, [[34, 34], [W - 34, 34], [34, H - 34], [W - 34, H - 34]]);
+// wire & conduit labels
+T(faceB, 60, 20, 320, 28, 'WIRE AND CONDUIT DATA', 'blue', 'l', { fontWeight: 800, fontSize: '25px' });
+T(faceB, 60, 50, 330, 14, 'Conduit sizes are shown for Electrical Metallic Tubing (EMT)', 'blue', 'l', { fontSize: '13px' });
+T(faceB, XW - 175, 24, 140, 14, 'Based on', 'blue', 'c', { fontSize: '13px' });
+T(faceB, XW - 175, 39, 140, 14, 'Appendix C – Tables', 'blue', 'c', { fontSize: '13px' });
+T(faceB, XW - 175, 54, 140, 14, 'C1 and C1A', 'blue', 'c', { fontSize: '13px' });
+T(faceB, XW + 30, 28, 240, 30, 'WIRE SIZE AWG/kcmil', 'blue', 'l', { fontWeight: 800, fontSize: '22px' });
+const wy = r => WIRE_Y0 + r * ROWW;
+const LX = 60, RX = XW - 26;
+T(faceB, LX, wy(0) + 6, 90, 18, 'COPPER', 'grp', 'l'); T(faceB, LX, wy(1) + 8, 90, 18, 'WIRE', 'grp', 'l', { fontWeight: 400 });
+el(faceB, '', { position: 'absolute', left: px(LX - 4), top: px(wy(5)), width: px(RX - LX + 10), height: px(5 * ROWW), background: '#e8edf5' });
+T(faceB, LX, wy(5) + 6, 90, 18, 'ALUMINUM', 'grp', 'l'); T(faceB, LX, wy(6) + 8, 90, 18, 'WIRE', 'grp', 'l', { fontWeight: 400 });
+for (const g of [0, 5]) {
+  T(faceB, 250, wy(g), RX - 250, ROWW, 'Ampacity at 75°C based on NEC Table 310.15', 'lbl b', 'r');
+  T(faceB, 160, wy(g + 1) + 7, 150, ROWW, 'THW, THW-2, THHW', 'lbl b', 'l');
+  T(faceB, 160, wy(g + 3), 150, ROWW, 'THHN, THWN, XHHW,', 'lbl b', 'l');
+  T(faceB, 160, wy(g + 4), 150, ROWW, 'THWN-2, XHHW-2', 'lbl b', 'l');
+  [1, 3].forEach(r => { T(faceB, 340, wy(g + r), RX - 340, ROWW, '3 WIRES—INCHES', 'lbl', 'r');
+    T(faceB, 340, wy(g + r + 1), RX - 340, ROWW, '3 PHASE, 4 WIRE—INCHES', 'lbl', 'r'); });
+  rule(faceB, 150, wy(g + 1) - 1, RX - 150 + 6); rule(faceB, 150, wy(g + 3) - 1, RX - 150 + 6);
+  rule(faceB, LX - 4, wy(g + 5) - 1, RX - LX + 10);
+}
+T(faceB, LX, wy(10) + 2, 260, 18, 'LINE TO LINE VOLTS DROP', 'grp', 'l', { fontSize: '15px' });
+T(faceB, LX, wy(11) + 6, 260, 18, 'PER AMPERE PER 100 FT. IN', 'grp', 'l', { fontSize: '15px' });
+T(faceB, LX, wy(12) + 10, 250, 18, 'MAGNETIC CONDUIT COPPER WIRE', 'grp', 'l', { fontSize: '15px' });
+T(faceB, 330, wy(10) + 7, 100, ROWW, '1 PHASE VOLTS', 'lbl b', 'l'); T(faceB, 330, wy(12) + 7, 100, ROWW, '3 PHASE VOLTS', 'lbl b', 'l');
+['95% P.F.', '80% P.F.', '95% P.F.', '80% P.F.'].forEach((t, n) => T(faceB, 430, wy(10 + n), RX - 430, ROWW, t, 'lbl', 'r'));
+rule(faceB, 330, wy(12) - 1, RX - 330 + 6);
+// notes right of wire window
+const notes = ['Ampacity of conductors based on 30°C ambient. Conduit sizes for aluminum based on the use of compact conductors.',
+  '★ #8 XHHW and XHHW-2 Cu requires ¾" conduit for 3 wires.', '+ #6 XHHW and XHHW-2 Cu requires 1" conduit for 4 wires.',
+  '◇ 750 kcmil AL XHHW and XHHW-2 requires 3½" conduit for 4 wires.'];
+const nb = el(faceB, 't', { left: px(XW + 36), top: '106px', width: '230px', whiteSpace: 'normal', fontSize: '12px', lineHeight: '13.5px' });
+nb.innerHTML = notes.map(n => `<p style="margin:0 0 7px">${n}</p>`).join('');
+// single phase labels
+T(faceB, 60, 336, 400, 34, 'SINGLE PHASE', 'blue', 'l', { fontWeight: 800, fontSize: '34px' });
+T(faceB, 60, 370, 400, 34, 'MOTOR DATA (60 Hz.)', 'blue', 'l', { fontWeight: 800, fontSize: '34px' });
+T(faceB, XW - 100, 342, 168, 28, 'MOTOR H.P.', 'blue', 'r', { fontWeight: 800, fontSize: '24px' });
+T(faceB, XW + 15, 374, 50, 15, '115 V', 'lbl b', 'c'); T(faceB, XW + 15, 389, 50, 15, '(120 V)', 'lbl b', 'c');
+T(faceB, XW + 70, 376, 60, 14, 'MOTOR', 'lbl b', 'c'); T(faceB, XW + 70, 390, 60, 14, 'SYSTEM', 'lbl b', 'c');
+T(faceB, XW + 135, 374, 50, 15, '230 V', 'lbl b', 'c'); T(faceB, XW + 135, 389, 50, 15, '(240 V)', 'lbl b', 'c');
+rule(faceB, 60, 404, XW - 20 - 60);
+const spLbl = [
+  ['', 'FULL LOAD CURRENT (NEC)—AMPS.', true], ['', 'MINIMUM COPPER WIRE SIZE—(75°C) THW, THHN-THWN, XHHW—SIZE', true],
+  ['CIRCUIT', 'THERMAL-MAGNETIC BREAKER TRIP RATING—AMPS.'], ['BREAKER', 'INDUSTRIAL BREAKER—CAT. NO. <small>(breaker only)</small>'],
+  ['FUSIBLE', 'HEAVY DUTY SWITCH—NEMA 1 ENCL. CAT. NO.'], ['SWITCH', 'WITH DUAL ELEMENT TIME DELAY FUSE—AMPS.'],
+  ['', 'FRACTIONAL H.P.—NEMA 1 ENCL.—CLASS 2510 TYPE'], ['MANUAL', 'WITH ONE MELTING ALLOY THERMAL UNIT—NUMBER'],
+  ['STARTER', 'INTEGRAL H.P.—NEMA 1 ENCL.—CLASS 2510 TYPE'], ['', 'WITH ONE MELTING ALLOY THERMAL UNIT—NUMBER'],
+  ['MAGNETIC', 'NEMA 1 ENCL.—CLASS 8536 TYPE'], ['STARTER', 'WITH ONE MELTING ALLOY THERMAL UNIT—NUMBER']];
+const sy = r => SP_Y0 + r * ROWS;
+spLbl.forEach(([g, l, b], r) => { if (g) T(faceB, 60, sy(r), 100, ROWS, g, 'grp', 'l', { fontSize: '13.5px' });
+  T(faceB, 170, sy(r), XW - 46 - 170, ROWS, l, 'lbl' + (b ? ' b' : ''), 'r'); });
+[1, 5, 9, 11].forEach(r => rule(faceB, 60, sy(r + 1) - 1, XW - 20 - 60 + (r === 11 ? 160 : 0)));
+rule(faceB, 250, sy(8) - 1, XW - 20 - 250);
+[2, 4, 6, 8, 10].forEach(r => rule(faceB, XW + 66, sy(r) - 1, 68));
+T(faceB, 60, 604, 760, 40,
+  '▲ See actual installed equipment and Section 110.14 (c) for termination requirements. Fuse sizes and circuit breaker trip amperes are approximate selections suitable for most installations. Thermal unit selections are not based on NEC currents (see NEC 430.6), but are selected from average full load currents. Thermal units can be more accurately selected using table furnished with starter and full load current marked on motor nameplate.',
+  '', 'l', { whiteSpace: 'normal', lineHeight: '12px', fontSize: '10.5px', height: 'auto' });
+// right info panel
+T(faceB, 880, 40, 290, 40, 'Motor Data', 'blue', 'l', { fontWeight: 800, fontSize: '40px' });
+T(faceB, 880, 82, 290, 40, 'Calculator', 'blue', 'l', { fontWeight: 800, fontSize: '40px' });
+const info = el(faceB, 't', { left: '880px', top: '134px', width: '280px', whiteSpace: 'normal', fontSize: '14px', lineHeight: '17px' });
+info.innerHTML = `<div style="font-weight:800;font-size:17px;margin-bottom:6px">BASED ON THE 2017 NEC</div>
+<div>Where a major portion of the load consists of nonlinear loads, the neutral is considered to be current carrying. On 4-wire applications, derate the ampacity to 80% per Table 310.15 (B)(3)(a) and 310.15 (B)(5)(c) of the NEC.</div>
+<div style="font-weight:800;margin:12px 0 4px 18px">Instructions</div>
+<ol style="margin:0;padding-left:20px"><li>Set Horsepower Rating.</li><li>Read Motor Data in window.</li>
+<li>Set correct Wire Size from step 2 in Wire and Conduit Data table.</li><li>Read Wire and Conduit information in window.</li></ol>
+<div class="blue" style="margin-top:12px">▲ CAUTION: Fuses and circuit breakers shown are for short-circuit ground-fault protection only. This data applies to Normal Service applications of switches, starters or breakers shown. <b>Do not use</b> for Heavy Service applications, as defined in the latest Catalog Digest. Data is based on information available at time of publication and is subject to change.</div>
+<div style="font-size:11px;color:#555;margin-top:10px;text-align:right">Data source: 8500SP9902 R04/17</div>`;
+holesB.forEach(h => hole(back, h));
+el(back, 'shadow').style.zIndex = -1;
+const tabBL = el(back, 'tab left'), tabBR = el(back, 'tab right');
+
+// ================= behaviour =================
+function render() {
+  insF.style.left = px(BASE + o);
+  insB.style.left = px(W - (BASE + o + LINS));
+  updateReadout();
+}
+const near = (x, n) => Math.abs(x - Math.round(x)) < 0.02 ? Math.round(x) : null;
+function state() {
+  const j = near(20 - o / P3), i = near(11 + o / PB);
+  const hp3 = j != null && j >= 0 && j <= 20 ? j : null;
+  const wire = i != null && i >= 0 && i <= 23 ? i : null;
+  const k = i != null && (i + 1) % 2 === 0 ? (i + 1) / 2 : null;
+  return { hp3, wire, hp1: k != null && k >= 0 && k <= 11 ? k : null };
+}
+function updateReadout() {
+  const s = state();
+  $('#readout').textContent = `Front: ${s.hp3 != null ? tp.hp[s.hp3] + ' HP 3-phase' : '—'}   ·   Back: wire ${s.wire != null ? wd.sizes[s.wire] : '—'}, ${s.hp1 != null ? sp.hp[s.hp1] + ' HP 1-phase' : '1-phase between columns'}`;
+  $('#selHp3').value = s.hp3 ?? ''; $('#selWire').value = s.wire ?? ''; $('#selHp1').value = s.hp1 ?? '';
+}
+function snap() {
+  if (!flipped) { const j = Math.max(0, Math.min(20, Math.round(20 - o / P3))); o = oForJ(j); }
+  else { const i = Math.max(-1, Math.min(23, Math.round(11 + o / PB))); o = oForI(i); }
+}
+function animateTo(newO) { [insF, insB].forEach(e => e.classList.add('anim')); o = newO; render();
+  setTimeout(() => [insF, insB].forEach(e => e.classList.remove('anim')), 300); }
+function setFlipped(f) { if (f !== flipped && o !== 0) animateTo(0);   // card returns to rest when turned over
+  flipped = f; $('#flipper').classList.toggle('flipped', f); }
+
+// dragging (tabs and the slide itself)
+let drag = null;
+function scale() { return parseFloat($('#stage').dataset.scale || 1); }
+function down(e) { e.preventDefault(); drag = { x: e.clientX, o0: o }; document.body.classList.add('dragging');
+  try { e.target.setPointerCapture(e.pointerId); } catch (_) {} }
+function move(e) { if (!drag) return; const dx = (e.clientX - drag.x) / scale();
+  o = Math.max(O_MIN, Math.min(O_MAX, drag.o0 + (flipped ? -dx : dx))); render(); }
+function up() { if (!drag) return; drag = null; document.body.classList.remove('dragging'); const t = o; snap(); const n = o; o = t; animateTo(n); }
+[insF, insB, tabFL, tabFR, tabBL, tabBR].forEach(x => x.addEventListener('pointerdown', down));
+window.addEventListener('pointermove', move); window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up);
+
+window.addEventListener('keydown', e => {
+  if (e.target.tagName === 'SELECT') return;
+  if (e.key === 'f' || e.key === 'F') { setFlipped(!flipped); return; }
+  if (e.key === 'h' || e.key === 'H') { animateTo(0); return; }
+  if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+  e.preventDefault(); const dir = e.key === 'ArrowRight' ? 1 : -1;
+  snap();
+  if (!flipped) animateTo(Math.max(oForJ(20), Math.min(oForJ(0), o + dir * P3)));
+  else animateTo(Math.max(oForI(-1), Math.min(oForI(23), o - dir * PB)));
+});
+$('#flipBtn').onclick = () => setFlipped(!flipped);
+$('#homeBtn').onclick = () => animateTo(0);
+const fill = (sel, labels, ph) => { sel.innerHTML = `<option value="">${ph}</option>` + labels.map((l, i) => `<option value="${i}">${l}</option>`).join(''); };
+fill($('#selHp3'), tp.hp, '—'); fill($('#selWire'), wd.sizes, '—'); fill($('#selHp1'), sp.hp, '—');
+$('#selHp3').onchange = e => { if (e.target.value === '') return; setFlipped(false); animateTo(oForJ(+e.target.value)); };
+$('#selWire').onchange = e => { if (e.target.value === '') return; setFlipped(true); animateTo(oForI(+e.target.value)); };
+$('#selHp1').onchange = e => { if (e.target.value === '') return; setFlipped(true); animateTo(oForI(2 * e.target.value - 1)); };
+
+function fitStage() {
+  // small screens: crop the side margins so the card itself fills the screen
+  const vp = $('#viewport'), m = vp.clientWidth < 1000 ? 30 : 300, sw = 1200 + 2 * m, sh = vp.clientWidth < 1000 ? 710 : 740;
+  const s = Math.min(vp.clientWidth / sw, vp.clientHeight / sh);
+  const st = $('#stage'); st.dataset.scale = s;
+  st.style.transform = `translate(${(vp.clientWidth - sw * s) / 2 - (300 - m) * s}px, ${(vp.clientHeight - sh * s) / 2 - (sh === 710 ? 15 : 0) * s}px) scale(${s})`;
+}
+window.addEventListener('resize', fitStage);
+fitStage(); render();
+(document.fonts ? document.fonts.ready : Promise.resolve()).then(applyFits); applyFits();
+window.__mdc = { get o() { return o; }, set: v => { o = v; render(); }, state, oForJ, oForI, setFlipped };
+})();
+</script>
+<script>if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js");</script>
+</body>
+</html>
